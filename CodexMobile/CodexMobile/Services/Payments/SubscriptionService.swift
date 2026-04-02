@@ -94,10 +94,9 @@ final class SubscriptionService {
         lastErrorMessage = nil
 
         guard Purchases.isConfigured else {
-            if !hadOptimisticAccess {
-                bootstrapState = .failed
-                lastErrorMessage = "Subscriptions are unavailable right now."
-            }
+            // Local / open-source builds without RevenueCat grant full access.
+            hasProAccess = true
+            bootstrapState = .ready
             isLoading = false
             return
         }
